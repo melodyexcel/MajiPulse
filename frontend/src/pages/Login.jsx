@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate <p>New here? <Link to="/register">Create an account</Link></p>} from 'react-router-dom';
 import axios from 'axios';
 
 function Login() {
@@ -59,7 +59,7 @@ function Login() {
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
-      <p>New here? <Link to="/register">Create an account</Link></p>
+      
     </div>
   );
 }

@@ -2577,3 +2577,7 @@ nav a.active {
   background: #26364A;
   border-radius: 10px;
 }
+.smart-alert,
+.activity-item {
+  flex-shrink: 0;
+}
