@@ -1,0 +1,65 @@
+[
+  {
+    "name": "AquaFlow Supplies",
+    "phone_number": "0112944835",
+    "neighbourhood": "Nyali",
+    "description": "Mineral water",
+    "water_price": "500.00",
+    "availability": "available",
+    "delivery_available": true
+  },
+  {
+    "name": "BlueDrop Water",
+    "phone_number": "07349000000",
+    "neighbourhood": "Bamburi",
+    "description": "24/7 operation",
+    "water_price": "350.00",
+    "availability": "available",
+    "delivery_available": true
+  },
+  {
+    "name": "CleanCristal water",
+    "phone_number": "098776554",
+    "neighbourhood": "Jomvu",
+    "description": "Crystal water",
+    "water_price": "150.00",
+    "availability": "busy",
+    "delivery_available": true
+  },
+  {
+    "name": "Coastline Water",
+    "phone_number": "0112944835",
+    "neighbourhood": "Changamwe",
+    "description": "Mineral , fresh and clean water",
+    "water_price": "300.00",
+    "availability": "available",
+    "delivery_available": true
+  },
+  {
+    "name": "FreshFlow Water",
+    "phone_number": "0789890054",
+    "neighbourhood": "Kisauni",
+    "description": "Dehydrate",
+    "water_price": "200.00",
+    "availability": "unavailable",
+    "delivery_available": true
+  },
+  {
+    "name": "Maji Express",
+    "phone_number": "0112944835",
+    "neighbourhood": "Likoni",
+    "description": "Fresh water",
+    "water_price": "300.00",
+    "availability": "busy",
+    "delivery_available": true
+  },
+  {
+    "name": "PureWave Suppliers",
+    "phone_number": "0732755553",
+    "neighbourhood": "Mvita",
+    "description": "Maji safi",
+    "water_price": "400.00",
+    "availability": "available",
+    "delivery_available": false
+  }
+]

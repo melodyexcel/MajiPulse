@@ -18,7 +18,44 @@ from .serializers import (
     VendorRegistrationSerializer,
     VendorManageSerializer,
 )
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from rest_framework.authtoken.models import Token
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
+from rest_framework.views import APIView
 
+
+class RegisterRateThrottle(AnonRateThrottle):
+    scope = 'register'
+
+
+class RegisterView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_classes = [RegisterRateThrottle]
+
+    def post(self, request):
+        username = (request.data.get('username') or '').strip()
+        email = (request.data.get('email') or '').strip()
+        password = request.data.get('password') or ''
+
+        if len(username) < 3:
+            return Response({'error': 'Username must be at least 3 characters.'}, status=400)
+
+        if User.objects.filter(username__iexact=username).exists():
+            return Response({'error': 'That username is already taken.'}, status=400)
+
+        try:
+            validate_password(password)
+        except ValidationError as e:
+            return Response({'error': ' '.join(e.messages)}, status=400)
+
+        user = User.objects.create_user(username=username, email=email, password=password)
+        token, _ = Token.objects.get_or_create(user=user)
+        return Response({'token': token.key}, status=201)
 
 class NeighbourhoodListView(generics.ListAPIView):
 

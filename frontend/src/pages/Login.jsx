@@ -59,6 +59,7 @@ function Login() {
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
+      <p>New here? <Link to="/register">Create an account</Link></p>
     </div>
   );
 }

@@ -12,6 +12,7 @@ from .views import (
     WaterTrendView,
     NeighbourhoodComparisonView,
     WaterRiskDetectionView,
+    RegisterView,
 )
 
 urlpatterns = [
@@ -60,4 +61,5 @@ urlpatterns = [
 		WaterRiskDetectionView.as_view(),
 		name='risk-detection'
 	),
+	path('register/', RegisterView.as_view()),
 ]

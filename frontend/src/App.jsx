@@ -14,6 +14,7 @@ import Login from './pages/Login';
 import VendorRegister from './pages/VendorRegister';
 import VendorDashboard from './pages/VendorDashboard';
 import NeighbourhoodComparison from './pages/NeighbourhoodComparison';
+import Register from './pages/Register';
 
 function Layout() {
   return (
@@ -43,6 +44,7 @@ function App() {
         <Route path="/vendor-register" element={<VendorRegister />} />
         <Route path="/vendor-dashboard" element={<VendorDashboard />} />
         <Route path="/comparison" element={<NeighbourhoodComparison />} />
+        <Route path="/register" element={<Register />} />
       </Route>
     </Routes>
   );
