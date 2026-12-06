@@ -2581,3 +2581,12 @@ nav a.active {
 .activity-item {
   flex-shrink: 0;
 }
+.login-form a {
+  color: #64D9D0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-form a:hover {
+  text-decoration: underline;
+}
