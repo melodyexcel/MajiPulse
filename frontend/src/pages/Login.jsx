@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+import { API_ROOT } from '../services/api';
 
 function Login() {
   const [username, setUsername] = useState('');
@@ -17,7 +18,7 @@ function Login() {
 
     try {
       const response = await axios.post(
-        'http://127.0.0.1:8000/api-token-auth/',
+        `${API_ROOT}api-token-auth/`,
         { username, password }
       );
 
