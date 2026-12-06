@@ -1,0 +1,436 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$qpPp7aFl4r3NcwVVEIvPU7$hJ1/gDc9ulMJMUe50GiBvd+WQjyUonkEGVfXE5ncIew=",
+    "last_login": "2026-12-03T04:48:34.057Z",
+    "is_superuser": true,
+    "username": "melody",
+    "first_name": "",
+    "last_name": "",
+    "email": "melody@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-03T04:47:14.732Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$AP8wHQguO3xJ3rAUhtdd2r$H5Nr27esLO/Yc4xoTQAs3/ErI+calkauFUkCUgLGMzw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Excel",
+    "first_name": "",
+    "last_name": "",
+    "email": "excel@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-04T05:34:50.215Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "emqq0o1np2nqtazw62nu0ppf12hfgp7h",
+  "fields": {
+    "session_data": ".eJxVjMsOwiAQRf-FtSHlOeDSvd9AGAakaiAp7cr479qkC93ec859sRC3tYZt5CXMxM5MsNPvhjE9ctsB3WO7dZ56W5cZ-a7wgw5-7ZSfl8P9O6hx1G_tgMgUIkQvABEkTOCNzCValF5kTdJiUbJYJZ1W5ARMCIayMD5pW9j7A_NgN-Y:1xYykE:IvyNTyg0tp6MbikZqOxUxCdutmcUwQpG-fErKxtebeM",
+    "expire_date": "2026-12-17T04:48:34.073Z"
+  }
+},
+{
+  "model": "authtoken.token",
+  "pk": "513f91a33df741519c72353ba677f2c50d99c818",
+  "fields": {
+    "user": [
+      "Excel"
+    ],
+    "created": "2026-12-04T05:35:54.651Z"
+  }
+},
+{
+  "model": "authtoken.token",
+  "pk": "5aa2a9169c0b78f8563a5b8be2624101bdb391d6",
+  "fields": {
+    "user": [
+      "melody"
+    ],
+    "created": "2026-12-04T03:22:05.557Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 1,
+  "fields": {
+    "name": "Nyali",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:43.942Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 2,
+  "fields": {
+    "name": "Bamburi",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:43.997Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 3,
+  "fields": {
+    "name": "Changamwe",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:44.014Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 4,
+  "fields": {
+    "name": "Kisauni",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:44.030Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 5,
+  "fields": {
+    "name": "Likoni",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:44.047Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 6,
+  "fields": {
+    "name": "Mvita",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:44.067Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 7,
+  "fields": {
+    "name": "Jomvu",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:44.086Z"
+  }
+},
+{
+  "model": "water.neighbourhood",
+  "pk": 8,
+  "fields": {
+    "name": "Shanzu",
+    "county": "Mombasa",
+    "description": "",
+    "created_at": "2026-12-03T04:41:44.110Z"
+  }
+},
+{
+  "model": "water.waterreport",
+  "pk": 1,
+  "fields": {
+    "reporter": null,
+    "neighbourhood": 1,
+    "availability": "available",
+    "last_checked": "2026-12-03T07:01:00Z",
+    "observation": "Water supply currently available",
+    "is_verified": false,
+    "created_at": "2026-12-03T05:03:50.033Z"
+  }
+},
+{
+  "model": "water.waterreport",
+  "pk": 2,
+  "fields": {
+    "reporter": null,
+    "neighbourhood": 6,
+    "availability": "unavailable",
+    "last_checked": "2026-12-04T01:30:00Z",
+    "observation": "There is no water",
+    "is_verified": false,
+    "created_at": "2026-12-04T01:42:46.397Z"
+  }
+},
+{
+  "model": "water.waterreport",
+  "pk": 3,
+  "fields": {
+    "reporter": [
+      "melody"
+    ],
+    "neighbourhood": 1,
+    "availability": "available",
+    "last_checked": "2026-12-04T05:00:00Z",
+    "observation": "Testing authenticated water reporting",
+    "is_verified": false,
+    "created_at": "2026-12-04T02:28:38.465Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 1,
+  "fields": {
+    "name": "AquaFlow Supplies",
+    "phone_number": "0112944835",
+    "neighbourhood": 1,
+    "owner": null,
+    "description": "Mineral water",
+    "water_price": "500.00",
+    "availability": "available",
+    "delivery_available": true,
+    "created_at": "2026-12-04T04:51:41.027Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 2,
+  "fields": {
+    "name": "BlueDrop Water",
+    "phone_number": "07349000000",
+    "neighbourhood": 2,
+    "owner": null,
+    "description": "24/7 operation",
+    "water_price": "350.00",
+    "availability": "available",
+    "delivery_available": true,
+    "created_at": "2026-12-04T04:53:14.486Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 3,
+  "fields": {
+    "name": "Maji Express",
+    "phone_number": "0112944835",
+    "neighbourhood": 5,
+    "owner": null,
+    "description": "Fresh water",
+    "water_price": "300.00",
+    "availability": "busy",
+    "delivery_available": true,
+    "created_at": "2026-12-04T04:54:12.889Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 4,
+  "fields": {
+    "name": "PureWave Suppliers",
+    "phone_number": "0732755553",
+    "neighbourhood": 6,
+    "owner": null,
+    "description": "Maji safi",
+    "water_price": "400.00",
+    "availability": "available",
+    "delivery_available": false,
+    "created_at": "2026-12-04T04:56:39.319Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 5,
+  "fields": {
+    "name": "FreshFlow Water",
+    "phone_number": "0789890054",
+    "neighbourhood": 4,
+    "owner": null,
+    "description": "Dehydrate",
+    "water_price": "200.00",
+    "availability": "unavailable",
+    "delivery_available": true,
+    "created_at": "2026-12-04T04:58:13.160Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 6,
+  "fields": {
+    "name": "Coastline Water",
+    "phone_number": "0112944835",
+    "neighbourhood": 3,
+    "owner": null,
+    "description": "Mineral , fresh and clean water",
+    "water_price": "300.00",
+    "availability": "available",
+    "delivery_available": true,
+    "created_at": "2026-12-04T04:59:50.032Z"
+  }
+},
+{
+  "model": "water.vendor",
+  "pk": 7,
+  "fields": {
+    "name": "CleanCristal water",
+    "phone_number": "098776554",
+    "neighbourhood": 7,
+    "owner": [
+      "Excel"
+    ],
+    "description": "Crystal water",
+    "water_price": "150.00",
+    "availability": "busy",
+    "delivery_available": true,
+    "created_at": "2026-12-04T05:34:53.619Z"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-12-04T03:02:34.181Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "authtoken",
+      "tokenproxy"
+    ],
+    "object_id": "1",
+    "object_repr": "876721ab10e2e3b8476968c2975c35e7b1bce50b",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-12-04T04:51:41.029Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "1",
+    "object_repr": "AquaFlow Supplies",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-12-04T04:53:14.489Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "2",
+    "object_repr": "BlueDrop Water",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-12-04T04:54:12.891Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "3",
+    "object_repr": "Maji Express",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-12-04T04:56:39.322Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "4",
+    "object_repr": "PureWave Suppliers",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-12-04T04:58:13.162Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "5",
+    "object_repr": "FreshFlow Water",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-12-04T04:59:50.035Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "6",
+    "object_repr": "Coastline Water",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-12-04T05:00:16.506Z",
+    "user": [
+      "melody"
+    ],
+    "content_type": [
+      "water",
+      "vendor"
+    ],
+    "object_id": "4",
+    "object_repr": "PureWave Suppliers",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+}
+]
