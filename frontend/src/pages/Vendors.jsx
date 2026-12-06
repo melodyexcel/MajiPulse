@@ -90,9 +90,7 @@ function Vendors() {
       <div className="vendors-heading">
         <div>
           <h1>Water Vendors</h1>
-          <button onClick={testVendorAPI}>
-			  Test Vendor API
-		  </button>
+
           <p>
             Find water suppliers and explore their services
             across monitored neighbourhoods.

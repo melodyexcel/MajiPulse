@@ -2324,9 +2324,7 @@ nav a.active {
     gap: 6px;
   }
 }
-.analytics-card, .smart-alerts-card {
-  align-items: start;  
-}
+
 /* RESPONSIVE DASHBOARD */
 
 @media (max-width: 768px) {
@@ -2380,25 +2378,202 @@ nav a.active {
     flex-shrink: 0;
   }
 }
-/* RESPONSIVE SIDEBAR */
-@media (max-width: 768px) {
-  div:has(> aside) {
-    display: flex !important;
-    flex-direction: column !important;
-  }
 
-  aside {
-    position: static !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-  }
 
-  div:has(> aside) > :not(aside) {
-    margin-left: 0 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box;
+/* 1. Four stat cards always sit in one row */
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* 2. Two-column card grid (cards keep their own height) */
+.content-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.content-grid > .panel,
+.content-grid > .analytics-card,
+.content-grid > .activity-section,
+.content-grid > .smart-alerts-card {
+  margin-top: 0;
+  min-width: 0;
+}
+
+.content-grid > .full-width {
+  grid-column: 1 / -1;
+}
+
+/* 3. Fix: the status text inside Neighbourhood Intelligence
+      was inheriting ".panel p" padding and underline */
+.panel .status-row p {
+  padding: 0;
+  border-bottom: none;
+}
+
+/* 4. Fix: chart wrappers were shorter than their charts,
+      which caused stray scrollbars on the cards */
+.availability-chart {
+  height: auto;
+}
+
+.analytics-card {
+  overflow: visible;
+}
+
+/* 5. Alerts card heading: title left, count pill right */
+.smart-alerts-card .analytics-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* 6. Long lists scroll inside their card, with a dark scrollbar */
+.smart-alerts-list,
+.activity-list {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #26364A transparent;
+}
+
+.smart-alerts-list::-webkit-scrollbar,
+.activity-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.smart-alerts-list::-webkit-scrollbar-thumb,
+.activity-list::-webkit-scrollbar-thumb {
+  background: #26364A;
+  border-radius: 10px;
+}
+
+/* 7. Risk list fills the full-width card in columns */
+.risk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+
+/* 8. Single column when the screen is not wide enough for two */
+@media (max-width: 1100px) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+/* 9. Phone and small tablet: menu button instead of sidebar */
+.menu-toggle,
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1001;
+    width: 42px;
+    height: 42px;
+    background: #101C2C;
+    color: #64D9D0;
+    border: 1px solid #26364A;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 999;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    min-height: 0;
+    width: 260px;
+    min-width: 260px;
+    overflow-y: auto;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    padding: 70px 14px 20px;
+  }
+
+  .dashboard {
+    padding: 0;
+  }
+}
+
+/* 10. Phone: compact stat cards, still four in a row */
+@media (max-width: 600px) {
+  .stats {
+    gap: 6px;
+  }
+
+  .stat-card {
+    padding: 10px 8px;
+  }
+
+  .stat-card span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .stat-card h2 {
+    font-size: 22px;
+    margin: 8px 0 0;
+  }
+
+  .stat-card small {
+    display: none;
+  }
+
+  .risk-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .smart-alerts-list,
+  .activity-list {
+    max-height: 380px;
+  }
+}
+/* Even out card heights in each row */
+.content-grid {
+  align-items: stretch;
+}
+
+.content-grid > .panel {
+  max-height: 440px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #26364A transparent;
+}
+
+.content-grid > .panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content-grid > .panel::-webkit-scrollbar-thumb {
+  background: #26364A;
+  border-radius: 10px;
+}

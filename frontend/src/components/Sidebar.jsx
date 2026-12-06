@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 
 import {
   LayoutDashboard,
@@ -8,13 +9,22 @@ import {
   LogIn,
   Waves,
   GitCompareArrows,
+  Menu,
+  X,
 } from 'lucide-react';
 
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 
 function Sidebar() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   const isLoggedIn = Boolean(localStorage.getItem('token'));
+
+  // Close the phone menu whenever the page changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -39,10 +49,10 @@ function Sidebar() {
       icon: MapPin,
     },
     {
-	  name: 'Compare Areas',
-	  path: '/comparison',
-	  icon: GitCompareArrows,
-	},
+      name: 'Compare Areas',
+      path: '/comparison',
+      icon: GitCompareArrows,
+    },
     {
       name: 'Vendors',
       path: '/vendors',
@@ -51,84 +61,101 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="sidebar">
+    <>
+      {/* Menu button: only visible on phones and small tablets */}
+      <button
+        className="menu-toggle"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+      >
+        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
 
-      <div className="sidebar-header">
-        <div className="sidebar-logo">
-          <Waves size={25} />
+      {/* Dark overlay behind the open menu */}
+      <div
+        className={`sidebar-overlay ${menuOpen ? 'show' : ''}`}
+        onClick={() => setMenuOpen(false)}
+      />
+
+      <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
+
+        <div className="sidebar-header">
+          <div className="sidebar-logo">
+            <Waves size={25} />
+          </div>
+
+          <div className="sidebar-brand">
+            <h2>MajiPulse</h2>
+            <span>WATER INTELLIGENCE</span>
+          </div>
         </div>
 
-        <div className="sidebar-brand">
-          <h2>MajiPulse</h2>
-          <span>WATER INTELLIGENCE</span>
-        </div>
-      </div>
+        <div className="sidebar-section">
+          <span className="sidebar-label">MAIN MENU</span>
 
-      <div className="sidebar-section">
-        <span className="sidebar-label">MAIN MENU</span>
+          <nav className="sidebar-nav">
+            {navItems.map((item) => {
+              const Icon = item.icon;
 
-        <nav className="sidebar-nav">
-          {navItems.map((item) => {
-            const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `nav-link ${isActive ? 'active' : ''}`
+                  }
+                >
+                  <Icon size={19} />
+                  <span>{item.name}</span>
+                </NavLink>
+              );
+            })}
 
-            return (
+            {isLoggedIn && (
               <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.end}
+                to="/vendor-dashboard"
                 className={({ isActive }) =>
                   `nav-link ${isActive ? 'active' : ''}`
                 }
               >
-                <Icon size={19} />
-                <span>{item.name}</span>
+                <Store size={19} />
+                <span>Vendor Dashboard</span>
               </NavLink>
-            );
-          })}
-
-          {isLoggedIn && (
-            <NavLink
-              to="/vendor-dashboard"
-              className={({ isActive }) =>
-                `nav-link ${isActive ? 'active' : ''}`
-              }
-            >
-              <Store size={19} />
-              <span>Vendor Dashboard</span>
-            </NavLink>
-          )}
-        </nav>
-      </div>
-
-      <div className="sidebar-footer">
-
-        <div className="sidebar-community">
-          <Waves size={17} />
-          <span>Community powered.</span>
+            )}
+          </nav>
         </div>
 
-        <span className="sidebar-version">MajiPulse v1.0</span>
+        <div className="sidebar-footer">
 
-        {isLoggedIn ? (
-          <button
-            className="sidebar-auth-button"
-            onClick={handleLogout}
-          >
-            <LogOut size={18} />
-            <span>Logout</span>
-          </button>
-        ) : (
-          <button
-            className="sidebar-auth-button"
-            onClick={() => navigate('/login')}
-          >
-            <LogIn size={18} />
-            <span>Login</span>
-          </button>
-        )}
+          <div className="sidebar-community">
+            <Waves size={17} />
+            <span>Community powered.</span>
+          </div>
 
-      </div>
-    </aside>
+          <span className="sidebar-version">MajiPulse v1.0</span>
+
+          {isLoggedIn ? (
+            <button
+              className="sidebar-auth-button"
+              onClick={handleLogout}
+            >
+              <LogOut size={18} />
+              <span>Logout</span>
+            </button>
+          ) : (
+            <button
+              className="sidebar-auth-button"
+              onClick={() => navigate('/login')}
+            >
+              <LogIn size={18} />
+              <span>Login</span>
+            </button>
+          )}
+
+        </div>
+      </aside>
+    </>
   );
 }
 
