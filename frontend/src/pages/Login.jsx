@@ -23,6 +23,7 @@ function Login() {
       );
 
       localStorage.setItem('token', response.data.token);
+      localStorage.setItem('is_vendor', String(data.is_vendor));
 
       navigate('/');
     } catch (err) {

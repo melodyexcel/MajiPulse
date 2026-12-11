@@ -2554,7 +2554,8 @@ nav a.active {
 
   .smart-alerts-list,
   .activity-list {
-    max-height: 380px;
+    max-height: none;
+    height: auto;
   }
 }
 /* Even out card heights in each row */
@@ -2563,7 +2564,8 @@ nav a.active {
 }
 
 .content-grid > .panel {
-  max-height: 440px;
+  height: calc(100vh - 340px);
+  min-height: 440px;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #26364A transparent;
@@ -2590,3 +2592,4 @@ nav a.active {
 .login-form a:hover {
   text-decoration: underline;
 }
+

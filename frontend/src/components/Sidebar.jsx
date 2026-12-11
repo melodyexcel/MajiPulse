@@ -20,6 +20,7 @@ function Sidebar() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const isLoggedIn = Boolean(localStorage.getItem('token'));
+  const isVendor = localStorage.getItem('is_vendor') === 'true';
 
   // Close the phone menu whenever the page changes
   useEffect(() => {
@@ -28,6 +29,7 @@ function Sidebar() {
 
   const handleLogout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('is_vendor');
     navigate('/login');
   };
 
@@ -112,7 +114,7 @@ function Sidebar() {
               );
             })}
 
-            {isLoggedIn && (
+            {isLoggedIn && isVendor && (
               <NavLink
                 to="/vendor-dashboard"
                 className={({ isActive }) =>
@@ -123,6 +125,17 @@ function Sidebar() {
                 <span>Vendor Dashboard</span>
               </NavLink>
             )}
+            
+            {isLoggedIn && !isVendor && (
+			  <NavLink
+				to="/vendor-register"
+				className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+			  >
+				<Store size={19} />
+				<span>Become a Vendor</span>
+			  </NavLink>
+			)}
+            
           </nav>
         </div>
 
