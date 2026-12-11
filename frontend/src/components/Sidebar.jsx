@@ -126,7 +126,7 @@ function Sidebar() {
               </NavLink>
             )}
             
-            {isLoggedIn && !isVendor && (
+            {!isVendor && (
 			  <NavLink
 				to="/vendor-register"
 				className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
