@@ -5,10 +5,18 @@ import {
   Search,
   MapPin,
   Phone,
+  MessageCircle,
   Truck,
   Droplets,
   Store,
 } from 'lucide-react';
+
+
+// 0712345678 or +254712345678 -> 254712345678
+const toIntl = (phone = "") => {
+  const digits = phone.replace(/\D/g, "");
+  return digits.startsWith("0") ? "254" + digits.slice(1) : digits;
+};
 
 function Vendors() {
 	const testVendorAPI = async () => {
@@ -207,15 +215,28 @@ function Vendors() {
                 </span>
               </div>
 
-              <a
-                href={`tel:${vendor.phone_number}`}
-                className="vendor-contact"
-              >
-                <Phone size={17} />
-                Contact Vendor
-              </a>
+              <div className="vendor-actions">
+				  <a
+					href={`tel:+${toIntl(vendor.phone_number)}`}
+					className="vendor-contact"
+				  >
+					<Phone size={17} />
+					Call
+				  </a>
 
-            </div>
+				  <a
+					href={`https://wa.me/${toIntl(vendor.phone_number)}?text=${encodeURIComponent(
+					  `Hello ${vendor.name}, I found you on MajiPulse. Is water available?`
+					)}`}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="vendor-contact"
+				  >
+					<MessageCircle size={17} />
+					WhatsApp
+				  </a>
+			  </div>
+			</div>
           ))}
 
         </div>

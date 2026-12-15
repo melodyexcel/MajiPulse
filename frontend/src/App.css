@@ -1287,7 +1287,7 @@ nav a.active {
   letter-spacing: 1px;
 }
 
-.vendor-status {
+.vendor-dashboard .vendor-status {
   padding: 8px 12px;
   border-radius: 20px;
   background: #26364A;
@@ -1296,11 +1296,11 @@ nav a.active {
   text-transform: capitalize;
 }
 
-.vendor-status.unavailable {
+.vendor-dashboard .vendor-status.unavailable {
   color: #F87171;
 }
 
-.vendor-status.busy {
+.vendor-dashboard .vendor-status.busy {
   color: #FBBF24;
 }
 
@@ -2592,4 +2592,11 @@ nav a.active {
 .login-form a:hover {
   text-decoration: underline;
 }
-
+.vendor-actions {
+  display: flex;
+  gap: 8px;
+}
+.vendor-actions .vendor-contact {
+  flex: 1;
+  text-align: center;
+}
